@@ -29,7 +29,7 @@ The TUI shows the pin above the editor, collapsed to one row (on macOS, `alt+s` 
 omp install github:trozzelle/sticky#v0.1.0
 ```
 
-Then start a new session or `/reload`. Omit `#v0.1.0` to track `main`. See [releases](https://github.com/trozzelle/sticky/releases) for newer tags. Tested against omp 18.6.3.
+Then start a new session or `/reload`. Omit `#v0.1.0` to track `main`. See [releases](https://github.com/trozzelle/sticky/releases) for newer tags. omp 19.2 and later need a release newer than v0.1.0, which supports omp 18.x only. Tested against omp 19.2.1.
 
 ## License
 
