@@ -1,9 +1,13 @@
 {
 	"name": "omp-sticky",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": true,
 	"description": "Harness-lifetime pinned steering context for oh-my-pi (omp)",
-	"keywords": ["omp", "oh-my-pi", "omp-extension"],
+	"keywords": [
+		"omp",
+		"oh-my-pi",
+		"omp-extension"
+	],
 	"license": "MIT",
 	"author": "Torin Rozzelle",
 	"repository": {
@@ -13,9 +17,15 @@
 	"homepage": "https://github.com/trozzelle/sticky#readme",
 	"bugs": "https://github.com/trozzelle/sticky/issues",
 	"type": "module",
-	"files": ["sticky.ts", "README.md", "LICENSE"],
+	"files": [
+		"sticky.ts",
+		"README.md",
+		"LICENSE"
+	],
 	"omp": {
-		"extensions": ["./sticky.ts"]
+		"extensions": [
+			"./sticky.ts"
+		]
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit",
