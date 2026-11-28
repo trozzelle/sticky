@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
-import { visibleWidth } from "@oh-my-pi/pi-tui";
+import { visibleWidth } from "@oh-my-pi/pi-tui/text/width";
 import createSticky from "./sticky.ts";
 
 type Handler = (event: unknown, ctx: unknown) => Promise<unknown>;

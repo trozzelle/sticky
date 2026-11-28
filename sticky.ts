@@ -25,8 +25,12 @@
  */
 
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
-import type { Component } from "@oh-my-pi/pi-tui";
-import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@oh-my-pi/pi-tui";
+import { truncate, visibleWidth, wrap } from "@oh-my-pi/pi-tui/text/width";
+
+interface StickyComponent {
+	render(width: number): readonly string[];
+	invalidate(): void;
+}
 
 const CUSTOM_TYPE = "sticky-context";
 const WIDGET_KEY = "sticky-context-widget";
@@ -69,9 +73,9 @@ function renderStickyRows(text: string, expanded: boolean, width: number, style:
 	if (expanded) {
 		const textWidth = Math.max(1, budget - LABEL_WIDTH);
 		const rows = lines.flatMap((line, i) =>
-			wrapTextWithAnsi(line, textWidth).map((seg, j) => (i === 0 && j === 0 ? `${style.label} ` : indent) + seg),
+			wrap(line, textWidth).map((seg, j) => (i === 0 && j === 0 ? `${style.label} ` : indent) + seg),
 		);
-		rows.push(style.dim(truncateToWidth(`${indent}${TOGGLE_KEY} to collapse`, budget)));
+		rows.push(style.dim(truncate(`${indent}${TOGGLE_KEY} to collapse`, budget)));
 		return rows.map(row => ` ${row}`);
 	}
 
@@ -82,12 +86,12 @@ function renderStickyRows(text: string, expanded: boolean, width: number, style:
 	const hint = hidden > 0 ? ` (+${hidden} · ${TOGGLE_KEY})` : ` (${TOGGLE_KEY})`;
 	const room = budget - LABEL_WIDTH - visibleWidth(hint);
 	// Too narrow for text + hint: give the hint's space back to the text.
-	if (room < 1) return [` ${style.label} ${truncateToWidth(first, Math.max(0, budget - LABEL_WIDTH))}`];
-	return [` ${style.label} ${truncateToWidth(first, room)}${style.dim(hint)}`];
+	if (room < 1) return [` ${style.label} ${truncate(first, Math.max(0, budget - LABEL_WIDTH))}`];
+	return [` ${style.label} ${truncate(first, room)}${style.dim(hint)}`];
 }
 
 /** Component wrapper caching rows per width, as pi-tui components are expected to. */
-function stickyWidget(text: string, expanded: boolean, style: StickyStyle): Component {
+function stickyWidget(text: string, expanded: boolean, style: StickyStyle): StickyComponent {
 	let cachedWidth = -1;
 	let cachedRows: string[] = [];
 	return {
