@@ -23,3 +23,21 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun test
+      - name: Validate marketplace catalog generator
+        run: |
+          version="$(bun -e 'console.log(require("./package.json").version)')"
+          bun scripts/omp/marketplace-catalog.mjs \
+            --version "v${version}" \
+            --ref "v${version}" \
+            --sha "${{ github.sha }}" \
+            --out "$RUNNER_TEMP/marketplace.json"
+          jq -e --arg repo "trozzelle/sticky" '
+            (.plugins | type == "array" and length == 1) and
+            all(.plugins[];
+              (.name == "omp-sticky") and
+              (.version | type == "string" and length > 0) and
+              .source.source == "github" and
+              .source.repo == $repo and
+              (.source.ref | type == "string" and length > 0) and
+              (.source.sha | type == "string" and test("^[0-9a-f]{40}$")))
+          ' "$RUNNER_TEMP/marketplace.json" >/dev/null
